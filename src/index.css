@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TransitCortex AI — Operations Control Tower
+   Dark, dense, ops-room aesthetic. Cyan/amber/red accents. */
+
+@layer base {
+  :root {
+    /* Light fallback (rarely used) */
+    --background: 220 25% 97%;
+    --foreground: 220 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 12%;
+    --primary: 188 95% 43%;
+    --primary-foreground: 220 40% 8%;
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 30% 15%;
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 40%;
+    --accent: 188 95% 43%;
+    --accent-foreground: 220 40% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 188 95% 43%;
+    --radius: 0.5rem;
+  }
+
+  .dark, :root {
+    /* Operations control tower — dark by default */
+    --background: 222 35% 6%;
+    --foreground: 200 15% 92%;
+
+    --card: 222 30% 9%;
+    --card-foreground: 200 15% 92%;
+
+    --popover: 222 30% 9%;
+    --popover-foreground: 200 15% 92%;
+
+    --primary: 188 95% 50%;
+    --primary-foreground: 222 40% 6%;
+
+    --secondary: 222 25% 14%;
+    --secondary-foreground: 200 15% 90%;
+
+    --muted: 222 22% 14%;
+    --muted-foreground: 215 12% 60%;
+
+    --accent: 188 95% 50%;
+    --accent-foreground: 222 40% 6%;
+
+    --destructive: 0 90% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 96% 56%;
+    --warning-foreground: 222 40% 6%;
+
+    --success: 142 76% 45%;
+    --success-foreground: 222 40% 6%;
+
+    --border: 222 25% 16%;
+    --input: 222 25% 14%;
+    --ring: 188 95% 50%;
+
+    --grid-line: 222 30% 12%;
+
+    --gradient-cyan: linear-gradient(135deg, hsl(188 95% 50%), hsl(200 95% 60%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 90% 55%), hsl(20 95% 55%));
+    --gradient-warning: linear-gradient(135deg, hsl(38 96% 56%), hsl(28 95% 55%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 45%), hsl(160 76% 45%));
+    --gradient-bg: radial-gradient(ellipse at top, hsl(222 35% 10%) 0%, hsl(222 35% 5%) 60%);
+
+    --shadow-glow-cyan: 0 0 24px hsl(188 95% 50% / 0.35);
+    --shadow-glow-danger: 0 0 24px hsl(0 90% 55% / 0.4);
+    --shadow-card: 0 4px 20px -4px hsl(222 50% 2% / 0.5);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--gradient-bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.01em; }
+}
+
+@layer utilities {
+  .text-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .glow-cyan { box-shadow: var(--shadow-glow-cyan); }
+  .glow-danger { box-shadow: var(--shadow-glow-danger); }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .scan-line::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: var(--gradient-cyan); opacity: 0.6;
+    animation: scan 3s linear infinite;
+  }
+  @keyframes scan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 hsl(0 90% 55% / 0.6); }
+    70% { box-shadow: 0 0 0 16px hsl(0 90% 55% / 0); }
+    100% { box-shadow: 0 0 0 0 hsl(0 90% 55% / 0); }
+  }
+  .pulse-ring { animation: pulse-ring 1.6s infinite; }
+  .count-tick { font-variant-numeric: tabular-nums; }
+}
+
+/* Leaflet dark theme tweaks */
+.leaflet-container {
+  background: hsl(222 35% 6%) !important;
+  font-family: inherit;
+}
+.leaflet-tile {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) saturate(0.6);
+}
+.leaflet-control-attribution, .leaflet-control-zoom {
+  background: hsl(222 30% 10%) !important;
+  color: hsl(200 15% 70%) !important;
+  border: 1px solid hsl(222 25% 18%) !important;
+}
+.leaflet-control-zoom a { color: hsl(200 15% 80%) !important; background: hsl(222 30% 10%) !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: hsl(222 30% 10%) !important;
+  color: hsl(200 15% 92%) !important;
+  border: 1px solid hsl(188 95% 50% / 0.3);
+}

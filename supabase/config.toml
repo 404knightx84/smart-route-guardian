@@ -1,0 +1,16 @@
+project_id = "hjjaerunkkswjzqkdfoq"
+
+[functions.recalc-friction]
+verify_jwt = false
+
+[functions.auto-reroute]
+verify_jwt = false
+
+[functions.simulate-storm]
+verify_jwt = false
+
+[functions.gemini-chat]
+verify_jwt = false
+
+[functions.bootstrap-admin]
+verify_jwt = false
